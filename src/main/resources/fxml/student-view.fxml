@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.srms.controller.StudentController"
+      spacing="15" style="-fx-padding: 15;">
+
+    <!-- Form Section -->
+    <TitledPane text="Student Form" animated="false" collapsible="false">
+        <VBox spacing="10" style="-fx-padding: 10;">
+            
+            <!-- Row 1: Registration Number, First Name -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Registration Number *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="regNoField" promptText="e.g., STU001"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="First Name *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="firstNameField" promptText="First name"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Row 2: Last Name, Email -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Last Name *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="lastNameField" promptText="Last name"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Email" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="emailField" promptText="student@university.ac.ke"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Row 3: Department, Date of Birth -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Department" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="departmentField" promptText="e.g., Computer Science"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Date of Birth" style="-fx-font-weight: bold;"/>
+                    <DatePicker fx:id="dobDatePicker"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="addButton" text="Add Student" style="-fx-padding: 8;" onAction="#handleAddStudent"/>
+                <Button fx:id="updateButton" text="Update" style="-fx-padding: 8;" onAction="#handleUpdateStudent"/>
+                <Button fx:id="deleteButton" text="Delete" style="-fx-padding: 8; -fx-text-fill: white; -fx-background-color: #e74c3c;" onAction="#handleDeleteStudent"/>
+                <Button fx:id="clearButton" text="Clear" style="-fx-padding: 8;" onAction="#handleClearFields"/>
+            </HBox>
+            
+            <!-- Status Label -->
+            <Label fx:id="statusLabel" text="" style="-fx-font-size: 12;"/>
+        </VBox>
+    </TitledPane>
+
+    <!-- Table Section -->
+    <TitledPane text="Student List" animated="false" collapsible="false" VBox.vgrow="ALWAYS">
+        <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="regNoColumn" text="Registration No" prefWidth="120"/>
+                <TableColumn fx:id="firstNameColumn" text="First Name" prefWidth="120"/>
+                <TableColumn fx:id="lastNameColumn" text="Last Name" prefWidth="120"/>
+                <TableColumn fx:id="emailColumn" text="Email" prefWidth="150"/>
+                <TableColumn fx:id="departmentColumn" text="Department" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </TitledPane>
+</VBox>

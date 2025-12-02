@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.srms.controller.EnrollmentController"
+      spacing="15" style="-fx-padding: 15;">
+
+    <!-- Form Section -->
+    <TitledPane text="Enrollment Form" animated="false" collapsible="false">
+        <VBox spacing="10" style="-fx-padding: 10;">
+            
+            <!-- Row 1: Student, Course -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Student *" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="studentCombo" prefWidth="200"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Course *" style="-fx-font-weight: bold;"/>
+                    <ComboBox fx:id="courseCombo" prefWidth="200"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Row 2: Enrollment Date, Grade -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Enrollment Date" style="-fx-font-weight: bold;"/>
+                    <DatePicker fx:id="enrollmentDatePicker" editable="false"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Grade (0-100)" style="-fx-font-weight: bold;"/>
+                    <Spinner fx:id="gradeSpinner" editable="true"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="enrollButton" text="Enroll Student" style="-fx-padding: 8;" onAction="#handleEnrollStudent"/>
+                <Button fx:id="updateGradeButton" text="Update Grade" style="-fx-padding: 8;" onAction="#handleUpdateGrade"/>
+                <Button fx:id="removeButton" text="Remove" style="-fx-padding: 8; -fx-text-fill: white; -fx-background-color: #e74c3c;" onAction="#handleRemoveEnrollment"/>
+                <Button fx:id="clearButton" text="Clear" style="-fx-padding: 8;" onAction="#handleClearFields"/>
+            </HBox>
+            
+            <!-- Status Label -->
+            <Label fx:id="statusLabel" text="" style="-fx-font-size: 12;"/>
+        </VBox>
+    </TitledPane>
+
+    <!-- Table Section -->
+    <TitledPane text="Enrollment List" animated="false" collapsible="false" VBox.vgrow="ALWAYS">
+        <TableView fx:id="enrollmentTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="studentColumn" text="Student" prefWidth="150"/>
+                <TableColumn fx:id="courseColumn" text="Course" prefWidth="100"/>
+                <TableColumn fx:id="enrollmentDateColumn" text="Enrollment Date" prefWidth="120"/>
+                <TableColumn fx:id="gradeColumn" text="Grade" prefWidth="80"/>
+            </columns>
+        </TableView>
+    </TitledPane>
+</VBox>

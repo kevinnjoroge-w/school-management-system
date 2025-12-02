@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.srms.controller.ReportsController"
+      spacing="15" style="-fx-padding: 15;">
+
+    <!-- Report Type Selection -->
+    <TitledPane text="Generate Reports" animated="false" collapsible="false">
+        <VBox spacing="10" style="-fx-padding: 10;">
+            
+            <!-- Student Transcript -->
+            <VBox spacing="5">
+                <Label text="Student Transcript" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="studentCombo" prefWidth="300"/>
+                    <Button fx:id="studentTranscriptButton" text="Generate Transcript" onAction="#handleStudentTranscript"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Course Roster -->
+            <VBox spacing="5">
+                <Label text="Course Roster" style="-fx-font-weight: bold;"/>
+                <HBox spacing="10">
+                    <ComboBox fx:id="courseCombo" prefWidth="300"/>
+                    <Button fx:id="courseRosterButton" text="Generate Roster" onAction="#handleCourseRoster"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Export -->
+            <HBox spacing="10">
+                <Button fx:id="exportCSVButton" text="Export as CSV" onAction="#handleExportCSV"/>
+            </HBox>
+            
+            <!-- Status Label -->
+            <Label fx:id="statusLabel" text="" style="-fx-font-size: 12;"/>
+        </VBox>
+    </TitledPane>
+
+    <!-- Report Display -->
+    <TitledPane text="Report Output" animated="false" collapsible="false" VBox.vgrow="ALWAYS">
+        <TextArea fx:id="reportArea" wrapText="false" VBox.vgrow="ALWAYS" 
+                  style="-fx-font-family: monospace; -fx-font-size: 10;"/>
+    </TitledPane>
+</VBox>

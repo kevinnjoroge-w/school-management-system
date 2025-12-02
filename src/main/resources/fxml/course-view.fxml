@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.srms.controller.CourseController"
+      spacing="15" style="-fx-padding: 15;">
+
+    <!-- Form Section -->
+    <TitledPane text="Course Form" animated="false" collapsible="false">
+        <VBox spacing="10" style="-fx-padding: 10;">
+            
+            <!-- Row 1: Course Code, Course Name -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Course Code *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="courseCodeField" promptText="e.g., CS101"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Course Name *" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="courseNameField" promptText="Course name"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Row 2: Credits, Capacity -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Credits" style="-fx-font-weight: bold;"/>
+                    <Spinner fx:id="creditsSpinner" editable="true"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Capacity" style="-fx-font-weight: bold;"/>
+                    <Spinner fx:id="capacitySpinner" editable="true"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Row 3: Instructor, Prerequisites -->
+            <HBox spacing="15">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Instructor" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="instructorField" promptText="Instructor name"/>
+                </VBox>
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Prerequisites" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="prerequisitesField" promptText="e.g., CS100"/>
+                </VBox>
+            </HBox>
+            
+            <!-- Description -->
+            <VBox spacing="5">
+                <Label text="Description" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="descriptionArea" promptText="Course description" wrapText="true" prefRowCount="3"/>
+            </VBox>
+            
+            <!-- Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="addButton" text="Add Course" style="-fx-padding: 8;" onAction="#handleAddCourse"/>
+                <Button fx:id="updateButton" text="Update" style="-fx-padding: 8;" onAction="#handleUpdateCourse"/>
+                <Button fx:id="deleteButton" text="Delete" style="-fx-padding: 8; -fx-text-fill: white; -fx-background-color: #e74c3c;" onAction="#handleDeleteCourse"/>
+                <Button fx:id="clearButton" text="Clear" style="-fx-padding: 8;" onAction="#handleClearFields"/>
+            </HBox>
+            
+            <!-- Status Label -->
+            <Label fx:id="statusLabel" text="" style="-fx-font-size: 12;"/>
+        </VBox>
+    </TitledPane>
+
+    <!-- Table Section -->
+    <TitledPane text="Course List" animated="false" collapsible="false" VBox.vgrow="ALWAYS">
+        <TableView fx:id="courseTable" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="courseCodeColumn" text="Code" prefWidth="80"/>
+                <TableColumn fx:id="courseNameColumn" text="Name" prefWidth="200"/>
+                <TableColumn fx:id="creditsColumn" text="Credits" prefWidth="70"/>
+                <TableColumn fx:id="instructorColumn" text="Instructor" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </TitledPane>
+</VBox>

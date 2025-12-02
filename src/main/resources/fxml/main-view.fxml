@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.srms.controller.MainController"
+            prefWidth="1000" prefHeight="700">
+
+    <!-- Top Bar -->
+    <top>
+        <VBox spacing="10" style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <Label text="Student Records Management System"
+                   style="-fx-text-fill: white; -fx-font-size: 24; -fx-font-weight: bold;"/>
+            <Label text="Chuka University - ACSC 332"
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 12;"/>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10;">
+            <Tab text="Students" fx:include="/fxml/student-view.fxml"/>
+            <Tab text="Courses" fx:include="/fxml/course-view.fxml"/>
+            <Tab text="Enrollments" fx:include="/fxml/enrollment-view.fxml"/>
+            <Tab text="Reports" fx:include="/fxml/reports-view.fxml"/>
+        </TabPane>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 10;">
+            <Label text="Ready" fx:id="statusBar" style="-fx-text-fill: #2c3e50;"/>
+            <javafx.scene.layout.Pane HBox.hgrow="ALWAYS"/>
+            <Label text="© 2024 SRMS v1.0" style="-fx-text-fill: #7f8c8d;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
