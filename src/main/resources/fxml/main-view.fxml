@@ -28,10 +28,26 @@
     <!-- Main Content -->
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-padding: 10;">
-            <Tab text="Students" fx:include="/fxml/student-view.fxml"/>
-            <Tab text="Courses" fx:include="/fxml/course-view.fxml"/>
-            <Tab text="Enrollments" fx:include="/fxml/enrollment-view.fxml"/>
-            <Tab text="Reports" fx:include="/fxml/reports-view.fxml"/>
+            <Tab text="Students">
+                <content>
+                    <fx:include source="/fxml/student-view.fxml"/>
+                </content>
+            </Tab>
+            <Tab text="Courses">
+                <content>
+                    <fx:include source="/fxml/course-view.fxml"/>
+                </content>
+            </Tab>
+            <Tab text="Enrollments">
+                <content>
+                    <fx:include source="/fxml/enrollment-view.fxml"/>
+                </content>
+            </Tab>
+            <Tab text="Reports">
+                <content>
+                    <fx:include source="/fxml/reports-view.fxml"/>
+                </content>
+            </Tab>
         </TabPane>
     </center>
 
