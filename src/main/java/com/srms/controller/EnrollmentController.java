@@ -10,7 +10,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import java.net.URL;
 import java.math.BigDecimal;
@@ -20,14 +19,15 @@ import java.util.ResourceBundle;
 @Component
 public class EnrollmentController implements Initializable {
     
-    @Autowired
-    private EnrollmentService enrollmentService;
-    
-    @Autowired
-    private StudentService studentService;
-    
-    @Autowired
-    private CourseService courseService;
+    private final EnrollmentService enrollmentService;
+    private final StudentService studentService;
+    private final CourseService courseService;
+
+    public EnrollmentController(EnrollmentService enrollmentService, StudentService studentService, CourseService courseService) {
+        this.enrollmentService = enrollmentService;
+        this.studentService = studentService;
+        this.courseService = courseService;
+    }
     
     @FXML
     private TableView<Enrollment> enrollmentTable;

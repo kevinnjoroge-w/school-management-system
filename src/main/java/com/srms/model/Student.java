@@ -1,11 +1,16 @@
 package com.srms.model;
 
 import jakarta.persistence.*;
-import java.util.Objects;
+import lombok.*;
 import java.time.LocalDate;
+import java.util.Objects;
 
 @Entity
 @Table(name = "students")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Student {
     
     @Id
@@ -33,21 +38,6 @@ public class Student {
     @Column(nullable = false)
     private LocalDate enrollmentDate;
     
-    public Student() {
-    }
-
-    public Student(Long id, String registrationNumber, String firstName, String lastName,
-                   String email, LocalDate dateOfBirth, String department, LocalDate enrollmentDate) {
-        this.id = id;
-        this.registrationNumber = registrationNumber;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.dateOfBirth = dateOfBirth;
-        this.department = department;
-        this.enrollmentDate = enrollmentDate;
-    }
-
     public Student(String registrationNumber, String firstName, String lastName,
                    String email, LocalDate enrollmentDate) {
         this.registrationNumber = registrationNumber;
@@ -57,48 +47,10 @@ public class Student {
         this.enrollmentDate = enrollmentDate;
     }
     
-    /**
-     * Get full name of the student
-     */
     public String getFullName() {
         return firstName + " " + lastName;
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getRegistrationNumber() {
-        return registrationNumber;
-    }
-
-    public void setRegistrationNumber(String registrationNumber) {
-        this.registrationNumber = registrationNumber;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
+    
 
     public void setEmail(String email) {
         this.email = email;

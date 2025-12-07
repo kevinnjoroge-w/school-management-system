@@ -6,7 +6,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import java.net.URL;
 import java.time.LocalDate;
@@ -15,8 +14,11 @@ import java.util.ResourceBundle;
 @Component
 public class StudentController implements Initializable {
     
-    @Autowired
-    private StudentService studentService;
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
     
     @FXML
     private TableView<Student> studentTable;

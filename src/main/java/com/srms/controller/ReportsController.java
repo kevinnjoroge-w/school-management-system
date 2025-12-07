@@ -10,7 +10,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import java.net.URL;
 import java.io.FileWriter;
@@ -23,14 +22,15 @@ import java.util.ResourceBundle;
 @Component
 public class ReportsController implements Initializable {
     
-    @Autowired
-    private StudentService studentService;
-    
-    @Autowired
-    private CourseService courseService;
-    
-    @Autowired
-    private EnrollmentService enrollmentService;
+    private final StudentService studentService;
+    private final CourseService courseService;
+    private final EnrollmentService enrollmentService;
+
+    public ReportsController(StudentService studentService, CourseService courseService, EnrollmentService enrollmentService) {
+        this.studentService = studentService;
+        this.courseService = courseService;
+        this.enrollmentService = enrollmentService;
+    }
     
     @FXML
     private ComboBox<Student> studentCombo;

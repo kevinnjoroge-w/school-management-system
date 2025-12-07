@@ -6,7 +6,6 @@ import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -14,8 +13,11 @@ import java.util.ResourceBundle;
 @Component
 public class CourseController implements Initializable {
     
-    @Autowired
-    private CourseService courseService;
+    private final CourseService courseService;
+
+    public CourseController(CourseService courseService) {
+        this.courseService = courseService;
+    }
     
     @FXML
     private TableView<Course> courseTable;
